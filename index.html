@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurani Qaida - Learn Quran Reading</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" width="50" height="50">
+                        <circle cx="50" cy="50" r="45" fill="url(#gradient)"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981"/>
+                                <stop offset="100%" style="stop-color:#059669"/>
+                            </linearGradient>
+                        </defs>
+                        <text x="50" y="60" text-anchor="middle" fill="white" font-size="40" font-family="Arial">Q</text>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1 data-en="Qurani Qaida" data-ur="قرآنی قاعدہ">Qurani Qaida</h1>
+                    <p data-en="Learn Quran Reading" data-ur="قرآن پڑھنا سیکھیں">Learn Quran Reading</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="lang-toggle" id="langToggle" title="Switch Language">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                    </svg>
+                    <span>اردو</span>
+                </button>
+                <button class="nav-btn" id="menuBtn" aria-label="Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h3 data-en="Menu" data-ur="مینو">Menu</h3>
+            <button class="close-btn" id="closeMenuBtn" aria-label="Close Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <ul class="mobile-menu-list">
+            <li><a href="#home" class="mobile-menu-link" data-en="Home" data-ur="ہوم">Home</a></li>
+            <li><a href="#reader" class="mobile-menu-link" data-en="Reader" data-ur="ریڈر">Reader</a></li>
+            <li><a href="#chapters" class="mobile-menu-link" data-en="Chapters" data-ur="ابواب">Chapters</a></li>
+            <li><a href="#about" class="mobile-menu-link" data-en="About" data-ur="تعارف">About</a></li>
+        </ul>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="pattern"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title" data-en="Learn to Read the <span class='highlight'>Holy Quran</span>" data-ur="<span class='highlight'>پاک قرآن</span> پڑھنا سیکھیں">Learn to Read the <span class="highlight">Holy Quran</span></h2>
+                <p class="hero-subtitle" data-en="A comprehensive guide to learning Quranic Arabic with proper pronunciation and Tajweed rules" data-ur="صحیح تلفظ اور تجوید کے قواعد کے ساتھ قرآنی عربی سیکھنے کے لیے ایک جامع گائیڈ">A comprehensive guide to learning Quranic Arabic with proper pronunciation and Tajweed rules</p>
+                <div class="hero-buttons">
+                    <a href="#reader" class="btn btn-primary" data-en="Start Learning" data-ur="سیکھنا شروع کریں">Start Learning</a>
+                    <a href="#about" class="btn btn-secondary" data-en="Learn More" data-ur="مزید جانیں">Learn More</a>
+                </div>
+                <div class="hero-features">
+                    <div class="feature">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                        <span data-en="Easy Learning" data-ur="آسان سیکھنا">Easy Learning</span>
+                    </div>
+                    <div class="feature">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <span data-en="Self Paced" data-ur="اپنی رفتار سے">Self Paced</span>
+                    </div>
+                    <div class="feature">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span data-en="Structured Lessons" data-ur="منظم اسباق">Structured Lessons</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDF Reader Section -->
+    <section class="reader-section" id="reader">
+        <div class="container">
+            <div class="reader-header">
+                <h2 data-en="Qurani Qaida eBook" data-ur="قرآنی قاعدہ ای بک">Qurani Qaida eBook</h2>
+                <p data-en="Navigate through the lessons using the controls below" data-ur="نیچے دیے گئے کنٹرولز کا استعمال کرتے ہوئے اسباق میں نیویگیٹ کریں">Navigate through the lessons using the controls below</p>
+            </div>
+
+            <div class="reader-container">
+                <!-- Sidebar -->
+                <aside class="sidebar" id="sidebar">
+                    <div class="sidebar-header">
+                        <h3 data-en="Contents" data-ur="مواد">Contents</h3>
+                        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="sidebar-content">
+                        <div class="chapter-list" id="chapterList">
+                            <!-- Chapters will be loaded dynamically -->
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Reader -->
+                <main class="reader-main">
+                    <div class="pdf-controls">
+                        <div class="control-group">
+                            <button class="control-btn" id="firstPage" aria-label="First Page">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 19l-9-7 9-7v14zM22 19l-9-7 9-7v14z"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="prevPage" aria-label="Previous Page">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 18l-6-6 6-6"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="page-info">
+                            <span data-en="Page" data-ur="صفحہ">Page</span>
+                            <input type="number" id="currentPage" min="1" value="1">
+                            <span data-en="of" data-ur="میں سے">of</span>
+                            <span id="totalPages">--</span>
+                        </div>
+
+                        <div class="control-group">
+                            <button class="control-btn" id="nextPage" aria-label="Next Page">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 18l6-6-6-6"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="lastPage" aria-label="Last Page">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 19l-9-7 9-7v14zM22 19l-9-7 9-7v14z"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="zoom-controls">
+                            <button class="control-btn" id="zoomOut" aria-label="Zoom Out">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35M8 11h6"/>
+                                </svg>
+                            </button>
+                            <span id="zoomLevel">100%</span>
+                            <button class="control-btn" id="zoomIn" aria-label="Zoom In">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="view-controls">
+                            <button class="control-btn active" id="singlePage" aria-label="Single Page" title="Single Page">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="fitWidth" aria-label="Fit Width" title="Fit Width">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 12h16M4 8h16M4 16h16"/>
+                                </svg>
+                            </button>
+                            <button class="control-btn" id="fullscreen" aria-label="Fullscreen" title="Fullscreen">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pdf-viewer" id="pdfViewer">
+                        <canvas id="pdfCanvas"></canvas>
+                        <div class="loading" id="loading">
+                            <div class="spinner"></div>
+                            <p data-en="Loading PDF..." data-ur="PDF لوڈ ہو رہا ہے...">Loading PDF...</p>
+                        </div>
+                        <div class="error" id="error" style="display: none;">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 8v4m0 4h.01"/>
+                            </svg>
+                            <p data-en="Failed to load PDF" data-ur="PDF لوڈ کرنے میں ناکامی">Failed to load PDF</p>
+                        </div>
+                    </div>
+
+                    <div class="reader-footer">
+                        <div class="navigation-hints">
+                            <span data-en="Use arrow keys or buttons to navigate" data-ur="نیویگیٹ کرنے کے لیے ایرو کیز یا بٹن استعمال کریں">Use arrow keys or buttons to navigate</span>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapters Section -->
+    <section class="chapters-section" id="chapters">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-en="Course Chapters" data-ur="کورس کے ابواب">Course Chapters</h2>
+                <p data-en="Structured lessons to help you learn step by step" data-ur="آپ کو مرحلہ وار سیکھنے میں مدد کے لیے منظم اسباق">Structured lessons to help you learn step by step</p>
+            </div>
+            <div class="chapters-grid">
+                <div class="chapter-card" data-page="3">
+                    <div class="chapter-number">01</div>
+                    <div class="chapter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="Arabic Alphabet" data-ur="عربی حروف تہجی">Arabic Alphabet</h3>
+                    <p data-en="Learn the basic Arabic letters and their forms" data-ur="بنیادی عربی حروف اور ان کی شکلیں سیکھیں">Learn the basic Arabic letters and their forms</p>
+                </div>
+                <div class="chapter-card" data-page="8">
+                    <div class="chapter-number">02</div>
+                    <div class="chapter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="Vowel Marks" data-ur="حرکت کی علامتیں">Vowel Marks</h3>
+                    <p data-en="Understanding Fatha, Kasra, Damma and more" data-ur="فتحہ، کسرہ، ضمہ اور مزید سمجھیں">Understanding Fatha, Kasra, Damma and more</p>
+                </div>
+                <div class="chapter-card" data-page="19">
+                    <div class="chapter-number">03</div>
+                    <div class="chapter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 16v-4M12 8h.01"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="Double Vowels" data-ur="دوہری حرکات">Double Vowels</h3>
+                    <p data-en="Master Fathatan, Kasratan, Dammatan" data-ur="فتحٹن، کسرٹن، ضمٹن میں مہارت حاصل کریں">Master Fathatan, Kasratan, Dammatan</p>
+                </div>
+                <div class="chapter-card" data-page="15">
+                    <div class="chapter-number">04</div>
+                    <div class="chapter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19l-6-6 6-6M19 19l-6-6 6-6"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="Sukoon & Shadda" data-ur="سکون اور شدہ">Sukoon & Shadda</h3>
+                    <p data-en="Learn silent marks and emphasis rules" data-ur="خاموشی کی علامتیں اور زور کے قواعد سیکھیں">Learn silent marks and emphasis rules</p>
+                </div>
+                <div class="chapter-card" data-page="26">
+                    <div class="chapter-number">05</div>
+                    <div class="chapter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="Connecting Letters" data-ur="حروف کو ملانا">Connecting Letters</h3>
+                    <p data-en="How letters connect in words" data-ur="الفاظ میں حروف کیسے جڑتے ہیں">How letters connect in words</p>
+                </div>
+                <div class="chapter-card" data-page="45">
+                    <div class="chapter-number">06</div>
+                    <div class="chapter-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                    </div>
+                    <h3 data-en="Tajweed Rules" data-ur="تجوید کے قواعد">Tajweed Rules</h3>
+                    <p data-en="Basic pronunciation and recitation rules" data-ur="بنیادی تلفظ اور تلاوت کے قواعد">Basic pronunciation and recitation rules</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-en="About Qurani Qaida" data-ur="قرآنی قاعدہ کے بارے میں">About Qurani Qaida</h2>
+                    <p data-en="Qurani Qaida is a fundamental book designed to teach the basics of reading the Holy Quran. It serves as a primer for students of all ages who wish to learn Quranic Arabic." data-ur="قرآنی قاعدہ ایک بنیادی کتاب ہے جو پاک قرآن پڑھنے کی بنیادی باتیں سکھانے کے لیے ڈیزائن کی گئی ہے۔ یہ تمام عمر کے طلباء کے لیے ایک پرائمر کے طور پر کام کرتی ہے جو قرآنی عربی سیکھنا چاہتے ہیں۔">Qurani Qaida is a fundamental book designed to teach the basics of reading the Holy Quran. It serves as a primer for students of all ages who wish to learn Quranic Arabic.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-en="Beginner Friendly" data-ur="ابتدائیوں کے لیے دوستانہ">Beginner Friendly</h4>
+                                <p data-en="Perfect for those starting their Quran learning journey" data-ur="جو لوگ اپنا قرآن سیکھنے کا سفر شروع کر رہے ہیں ان کے لیے بہترین">Perfect for those starting their Quran learning journey</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="2" y1="12" x2="22" y2="12"/>
+                                    <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-en="Universal Access" data-ur="عالمی رسائی">Universal Access</h4>
+                                <p data-en="Learn anytime, anywhere at your own pace" data-ur="کسی بھی وقت، کہیں بھی اپنی رفتار سے سیکھیں">Learn anytime, anywhere at your own pace</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 data-en="Comprehensive" data-ur="جامع">Comprehensive</h4>
+                                <p data-en="Covers all essential aspects of Quranic reading" data-ur="قرآنی پڑھنے کے تمام ضروری پہلوؤں کا احاطہ کرتا ہے">Covers all essential aspects of Quranic reading</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                        </svg>
+                        <p data-en="Open eBook to Start Learning" data-ur="سیکھنا شروع کرنے کے لیے ای بک کھولیں">Open eBook to Start Learning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" width="40" height="40">
+                            <circle cx="50" cy="50" r="45" fill="url(#gradient2)"/>
+                            <defs>
+                                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#10b981"/>
+                                    <stop offset="100%" style="stop-color:#059669"/>
+                                </linearGradient>
+                            </defs>
+                            <text x="50" y="60" text-anchor="middle" fill="white" font-size="40" font-family="Arial">Q</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 data-en="Qurani Qaida" data-ur="قرآنی قاعدہ">Qurani Qaida</h3>
+                        <p data-en="Learn Quran Reading" data-ur="قرآن پڑھنا سیکھیں">Learn Quran Reading</p>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+                    <a href="#reader" data-en="Reader" data-ur="ریڈر">Reader</a>
+                    <a href="#chapters" data-en="Chapters" data-ur="ابواب">Chapters</a>
+                    <a href="#about" data-en="About" data-ur="تعارف">About</a>
+                </div>
+                <div class="footer-copy">
+                    <p data-en="© 2025 Qurani Qaida. All rights reserved." data-ur="© 2025 قرآنی قاعدہ۔ تمام حقوق محفوظ ہیں۔">© 2025 Qurani Qaida. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
